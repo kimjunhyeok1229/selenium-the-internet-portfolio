@@ -1,3 +1,5 @@
+import os
+
 import pytest
 from selenium import webdriver
 
@@ -12,7 +14,13 @@ def driver():
             "profile.password_manager_enabled": False,
             "profile.password_manager_leak_detection": False,
         },
-    ) # Set Chrome Option
+    )  # Set Chrome Option
+
+    if os.getenv("HEADLESS"):
+        options.add_argument("--headless=new")
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-dev-shm-usage")
+        options.add_argument("--window-size=1920,1080")
 
     drv = webdriver.Chrome(options=options)
     drv.maximize_window()
